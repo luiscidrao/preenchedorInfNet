@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Caderno de Respostas - INFNET</title>
+    <!-- Highlight.js CSS para coloração de sintaxe em códigos -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Barra superior de ações flutuante (não aparece na impressão) -->
+    <header class="toolbar-impressao no-print">
+      <div class="toolbar-conteudo">
+        <a href="../index.html" class="btn-toolbar btn-voltar" title="Voltar para a página de edição">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          Voltar
+        </a>
+
+        <div class="toolbar-info-arquivo">
+          <span class="label-sugestao">Nome sugerido:</span>
+          <button type="button" id="btnCopiarNome" class="btn-copiar-sugestao" title="Clique para copiar o nome oficial do arquivo">
+            <code id="nomeArquivoSugerido">nome_aluno_DR1_TP1.pdf</code>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+        </div>
+
+        <button type="button" id="btnImprimirDoc" class="btn-toolbar btn-imprimir" title="Abrir janela de impressão / Salvar PDF">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          Imprimir / Salvar PDF
+        </button>
+      </div>
+
+      <div class="dica-impressao">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icone-dica">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        <span><strong>Dica de Impressão:</strong> Escolha <em>"Salvar como PDF"</em>, Tamanho <em>"A4"</em>, Margens <em>"Padrão"</em> e marque a opção <em>"Gráficos de segundo plano"</em>.</span>
+      </div>
+    </header>
+
+    <!-- Toast de notificação -->
+    <div id="toastNotificacao" class="toast-aviso no-print"></div>
+
+    <!-- DOCUMENTO A4 -->
+    <main class="documento-a4">
+      <!-- PÁGINA 1: CAPA OFICIAL -->
+      <section class="page page-cover">
+        <div class="cover-topo">
+          <div class="instituicao-header">
+            <div class="instituicao-sigla">INSTITUTO INFNET</div>
+          </div>
+          <div class="titulo-avaliacao-bloco">
+            <h1 class="titulo-tipo" id="tipoTeste1">Teste de Performance</h1>
+            <div class="titulo-numero" id="numeroTeste1">1</div>
+          </div>
+        </div>
+
+        <div class="logo-cover-container">
+          <img
+            src="../image.png"
+            alt="Logo Instituto Infnet"
+            class="logo-oficial"
+            onerror="this.src='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPXaAjZVhjBUsSlKFLvYODUlSyVDUItTwRJA&s'"
+          />
+        </div>
+
+        <div class="cover-dados">
+          <div class="card-dados-institucionais">
+            <div class="dado-linha">
+              <span class="dado-rotulo">Curso:</span>
+              <span class="dado-valor" id="nomeCurso">{Nome do Curso}</span>
+            </div>
+            <div class="dado-linha">
+              <span class="dado-rotulo">Disciplina:</span>
+              <span class="dado-valor" id="nomeMateria">{Nome da Matéria}</span>
+            </div>
+            <div class="dado-linha">
+              <span class="dado-rotulo">Aluno(a):</span>
+              <span class="dado-valor destaque-aluno" id="nomeAluno">{Seu Nome}</span>
+            </div>
+            <div class="dado-linha">
+              <span class="dado-rotulo">Professor(a):</span>
+              <span class="dado-valor" id="nomeProfessor">{Nome do Professor}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cover-rodape">
+          <div class="data-documento" id="dataDocumento">00/00/0000</div>
+          <div class="page-indicator">1</div>
+        </div>
+      </section>
+
+      <!-- PÁGINAS DE CONTEÚDO (Fluxo dinâmico de respostas) -->
+      <section class="page page-content">
+        <!-- Cabeçalho de página de conteúdo -->
+        <div class="content-header-bar">
+          <div class="header-left">
+            <span id="tipoTeste2">Teste de Performance</span>
+            <span id="numeroTeste2">1</span>
+          </div>
+          <div class="header-right">
+            <span id="headerAlunoInfo">INFNET</span>
+          </div>
+        </div>
+
+        <!-- Seção de Links de Respostas (visível apenas se houver links) -->
+        <div id="secao-links-container" class="secao-respostas-links" style="display: none;">
+          <h2 class="secao-titulo">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icone-secao">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </svg>
+            Links das Questões
+          </h2>
+          <div id="respostas-links-container" class="lista-links-grid"></div>
+        </div>
+
+        <!-- Seção de Conteúdo Livre / Markdown (visível apenas se houver texto) -->
+        <div id="secao-markdown-container" class="secao-markdown-conteudo" style="display: none;">
+          <h2 class="secao-titulo" id="titulo-caderno-respostas">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icone-secao">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            Caderno de Respostas
+          </h2>
+          <div id="texto-livre-container" class="markdown-rendered"></div>
+        </div>
+
+        <!-- Mensagem caso o documento esteja completamente vazio -->
+        <div id="documento-vazio-aviso" class="documento-vazio" style="display: none;">
+          <p>Nenhuma resposta ou texto foi preenchido ainda.</p>
+          <a href="../index.html" class="no-print">Clique aqui para preencher as informações</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Scripts externos para suporte a Markdown e realce de código -->
+    <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <!-- Script unificado da aplicação -->
+    <script src="script.js"></script>
+  </body>
+</html>
